@@ -1,0 +1,20 @@
+{
+  "name": "testdeck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TestDeck — a MERN app for managing test cases, test runs and defects.",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n api,web -c blue,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:memory": "concurrently -n api,web -c blue,magenta \"npm --prefix server run dev:memory\" \"npm --prefix client run dev\"",
+    "seed": "npm --prefix server run seed -- --reset",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "lint": "npm --prefix server run lint && npm --prefix client run lint",
+    "build": "npm --prefix client run build",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "concurrently": "^10.1.0"
+  }
+}
