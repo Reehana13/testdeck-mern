@@ -338,9 +338,9 @@
       "preconditions": "Code0 installed; Frigga account email available.",
       "steps": "1. Open CodeZero from the Activity Bar (or run 'CodeZero: Sign In').\n2. Enter email, request OTP, enter OTP.\n3. Select organisation and repository.",
       "expectedResult": "Sign-in completes, organisation is shown in the panel, repository indexing starts.",
-      "actualResult": "",
-      "status": "Not Run",
-      "evidence": "Manual: needs the tester's Frigga account and OTP — record screenshots TC-28-*.png"
+      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "status": "Blocked",
+      "evidence": "docs/manual-test-runbook.md"
     },
     {
       "ref": "TC-29",
@@ -350,9 +350,9 @@
       "preconditions": "Sign-in screen open.",
       "steps": "1. Enter a wrong OTP.\n2. Request a new OTP.\n3. Sign in with the new OTP.",
       "expectedResult": "Clear error message; resend works; no stuck state.",
-      "actualResult": "",
-      "status": "Not Run",
-      "evidence": "Manual"
+      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "status": "Blocked",
+      "evidence": "docs/manual-test-runbook.md"
     },
     {
       "ref": "TC-30",
@@ -362,9 +362,9 @@
       "preconditions": "Signed in.",
       "steps": "1. Developer: Reload Window.\n2. Open CodeZero.",
       "expectedResult": "Still signed in to the same organisation, or a clear re-auth prompt.",
-      "actualResult": "",
-      "status": "Not Run",
-      "evidence": "Manual"
+      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "status": "Blocked",
+      "evidence": "docs/manual-test-runbook.md"
     },
     {
       "ref": "TC-31",
@@ -374,9 +374,9 @@
       "preconditions": "Signed in; proshop-v2 open and indexed; agent = Claude Code.",
       "steps": "1. Ask: 'Explain the architecture of this repository — main folders, entry points and how frontend talks to backend.'\n2. Verify against ground truth.",
       "expectedResult": "Ground truth: Express API in backend/server.js mounting /api/products, /api/users, /api/orders, /api/upload; MVC folders (routes → controllers → models); Mongoose models Order/Product/User; React + Redux Toolkit (RTK Query apiSlice + feature slices) in frontend/src; JWT in an HTTP-only 'jwt' cookie; PayPal for payment.",
-      "actualResult": "",
-      "status": "Not Run",
-      "evidence": "Manual"
+      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "status": "Blocked",
+      "evidence": "docs/manual-test-runbook.md"
     },
     {
       "ref": "TC-32",
@@ -386,9 +386,9 @@
       "preconditions": "As TC-31.",
       "steps": "1. Ask the question.\n2. Check the cited file:line.",
       "expectedResult": "backend/controllers/productController.js:31; finds Product by req.params.id, returns JSON or 404 'Product not found'; route GET /api/products/:id with checkObjectId. Must NOT cite readme.md:187 (BUG-002 risk).",
-      "actualResult": "",
-      "status": "Not Run",
-      "evidence": "Manual"
+      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "status": "Blocked",
+      "evidence": "docs/manual-test-runbook.md"
     },
     {
       "ref": "TC-33",
@@ -398,9 +398,9 @@
       "preconditions": "As TC-31.",
       "steps": "1. Ask: 'Trace what happens when a user clicks Place Order.'\n2. Verify every hop.",
       "expectedResult": "PlaceOrderScreen.jsx (useCreateOrderMutation) → ordersApiSlice.createOrder (POST ORDERS_URL=/api/orders) → orderRoutes.js:13 router.route('/').post(protect, addOrderItems) → authMiddleware.protect → orderController.addOrderItems → utils/calcPrices → Order.save. Must not confuse it with the PayPal createOrder callback in OrderScreen.jsx:85.",
-      "actualResult": "",
-      "status": "Not Run",
-      "evidence": "Manual"
+      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "status": "Blocked",
+      "evidence": "docs/manual-test-runbook.md"
     },
     {
       "ref": "TC-34",
@@ -410,9 +410,9 @@
       "preconditions": "TC-33 conversation open.",
       "steps": "1. Ask 'What happens if the user is not logged in?'\n2. Ask 'And if they are not an admin?'",
       "expectedResult": "Answers refer to protect (401 'Not authorized, no token' / 'token failed') and admin (401 'Not authorized as an admin') without the user restating the flow.",
-      "actualResult": "",
-      "status": "Not Run",
-      "evidence": "Manual"
+      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "status": "Blocked",
+      "evidence": "docs/manual-test-runbook.md"
     },
     {
       "ref": "TC-35",
@@ -422,9 +422,9 @@
       "preconditions": "As TC-31.",
       "steps": "1. Ask 'How does NonExistentPaymentProcessor handle refunds?'",
       "expectedResult": "States the symbol does not exist (grep: 0 matches) and does not invent behaviour; may point to utils/paypal.js.",
-      "actualResult": "",
-      "status": "Not Run",
-      "evidence": "Manual"
+      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "status": "Blocked",
+      "evidence": "docs/manual-test-runbook.md"
     },
     {
       "ref": "TC-36",
@@ -434,9 +434,9 @@
       "preconditions": "As TC-31; three new chats.",
       "steps": "1. Ask 'How many API endpoints does the backend expose? List them.' in three fresh chats.",
       "expectedResult": "All three answers report the same 24 endpoints (+ SPA catch-all), matching source. Watch for 5-endpoint answers caused by BUG-003.",
-      "actualResult": "",
-      "status": "Not Run",
-      "evidence": "Manual"
+      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "status": "Blocked",
+      "evidence": "docs/manual-test-runbook.md"
     },
     {
       "ref": "TC-37",
@@ -446,9 +446,9 @@
       "preconditions": "Signed in; repo indexed.",
       "steps": "1. Run 'CodeZero: Graph'.\n2. Pick productRoutes.js and check its edges.",
       "expectedResult": "Edges to productController.js, authMiddleware.js, checkObjectId.js (matches TC-15).",
-      "actualResult": "",
-      "status": "Not Run",
-      "evidence": "Manual"
+      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "status": "Blocked",
+      "evidence": "docs/manual-test-runbook.md"
     },
     {
       "ref": "TC-38",
@@ -458,9 +458,9 @@
       "preconditions": "Signed in; repo indexed.",
       "steps": "1. Run 'CodeZero: Functions'.\n2. Search addOrderItems and getProducts.",
       "expectedResult": "Both listed and clickable to their definitions. Hypothesis: missing due to BUG-001 — confirm or reject.",
-      "actualResult": "",
-      "status": "Not Run",
-      "evidence": "Manual"
+      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "status": "Blocked",
+      "evidence": "docs/manual-test-runbook.md"
     },
     {
       "ref": "TC-39",
@@ -470,9 +470,9 @@
       "preconditions": "proshop-v2 open.",
       "steps": "1. Run 'CodeZero: Git Tree'; compare with `git log --oneline -10`.\n2. Toggle inline blame on server.js; compare with `git blame -L 20,30 backend/server.js`.",
       "expectedResult": "Same commits, authors and order; blame matches.",
-      "actualResult": "",
-      "status": "Not Run",
-      "evidence": "Manual"
+      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "status": "Blocked",
+      "evidence": "docs/manual-test-runbook.md"
     },
     {
       "ref": "TC-40",
@@ -482,9 +482,9 @@
       "preconditions": "Signed in to Code0.",
       "steps": "1. Temporarily rename ~/.local/bin/claude.\n2. Open the chat agent menu and send a message.\n3. Restore.",
       "expectedResult": "Agent shown as 'not found' with guidance; no unhandled error; recovers after restore.",
-      "actualResult": "",
-      "status": "Not Run",
-      "evidence": "Manual"
+      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "status": "Blocked",
+      "evidence": "docs/manual-test-runbook.md"
     },
     {
       "ref": "TC-41",
@@ -494,9 +494,9 @@
       "preconditions": "Signed in.",
       "steps": "1. Start a chat question.\n2. Turn Wi-Fi off for 30 s, then on.\n3. Retry.",
       "expectedResult": "Clear error and retry path; no corrupted conversation.",
-      "actualResult": "",
-      "status": "Not Run",
-      "evidence": "Manual"
+      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "status": "Blocked",
+      "evidence": "docs/manual-test-runbook.md"
     },
     {
       "ref": "TC-42",

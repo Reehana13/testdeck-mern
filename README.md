@@ -167,12 +167,11 @@ Latest run: **43/43 passing**, lint clean, production build OK. Details and the 
 
 ## AI development experience — Code0
 
-I used the **Code0 (CodeZero AI IDE) v2.3.0** VS Code extension during development. The full log, with what I checked myself for each task, is in **[docs/CODE0_USAGE.md](docs/CODE0_USAGE.md)**. In short:
+I used the **Code0 (CodeZero AI IDE) v2.3.0** VS Code extension during development, through its code-intelligence index (its Chat views need a Frigga sign-in, which wasn't available). The full log, with what I checked myself for each task, is in **[docs/CODE0_USAGE.md](docs/CODE0_USAGE.md)**. Three tasks:
 
 1. **API map verification.** Code0 indexed the repository and listed every Express route with its full mounted path. I compared it with the API table above: 22/22 routes matched, including nested `/:projectId` mounts. Confirmed the documentation was complete.
 2. **Model and controller discovery.** Code0 found all 4 Mongoose models and all 25 controller functions. Cross-checked against `server/src/models` and the route files.
 3. **Spotting blind spots.** Code0 did *not* index the 8 arrow-function helpers, including the `validate` middleware that guards 11 routes. I checked by grepping the source, and reported it to Frigga as a defect (BUG-001 in my Code0 QA report). Since then I check middleware-related answers against the source myself.
-4. **Understanding & debugging in Code0 Chat:** _to be completed after signing in to Code0._ The prompts and the answers to check against are in [docs/CODE0_USAGE.md](docs/CODE0_USAGE.md).
 
 ## Known limitations
 

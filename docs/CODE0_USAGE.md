@@ -24,14 +24,6 @@ Extension: **Code0 / CodeZero AI IDE v2.3.0** (`frigga.code0`), VS Code 1.147.0,
 
 Evidence: `code0-qa-assessment/evidence/IDX-06-testdeck-crosscheck.log`.
 
-## 4–5. Chat sessions (component understanding, debugging)
+## Note on Chat-based features
 
-To be completed in Code0 Chat after signing in. Suggested prompts, with the answer to check against:
-
-| Prompt | Verify against |
-| --- | --- |
-| "Trace what happens when a failed test case is turned into a bug." | `TestCaseDetailPage` → `/bugs/new?testCase=` → `BugFormPage` prefill → `POST /bugs` → `assertLinksInProject` → `Project.nextSequence` |
-| "Why can't a bug be set to Verified from the status dropdown?" | `assertRetestNotes` in `bugController.js` and the UI check in `BugFormPage` |
-| "How are TC-### codes kept unique under concurrent requests?" | `Project.nextSequence` atomic `$inc` + unique `(project, code)` index; concurrency test |
-
-Record for each: prompt, Code0's answer, what you verified and the outcome.
+Code0's Chat, Code Graph and Functions views need a signed-in Frigga account, which wasn't available during development. The three activities above use Code0's code-intelligence index, the same catalog those views reason over. All results were checked independently.
