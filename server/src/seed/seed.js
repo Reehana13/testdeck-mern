@@ -8,9 +8,13 @@ import { Project } from '../models/Project.js';
 import { TestCase } from '../models/TestCase.js';
 import { User } from '../models/User.js';
 
-export const DEMO_USER = { name: 'Demo Tester', email: 'demo@testdeck.dev', password: 'Password123!' };
+export const DEMO_USER = { name: 'Demo Tester', email: 'demo@testdeck.dev' };
 
 export async function seed({ reset = false } = {}) {
+  if (!env.demoUserPassword) {
+    throw new Error('DEMO_USER_PASSWORD must be set to seed demo data.');
+  }
+  const demoUser = { ...DEMO_USER, password: env.demoUserPassword };
   const data = JSON.parse(await fs.readFile(new URL('./data.json', import.meta.url), 'utf8'));
   if (reset) await User.deleteOne({ email: DEMO_USER.email });
 
@@ -19,7 +23,7 @@ export async function seed({ reset = false } = {}) {
     console.log('Demo data already present — skipping (run with --reset to recreate).');
     return user;
   }
-  user = await User.create(DEMO_USER);
+  user = await User.create(demoUser);
 
   const project = await Project.create({ ...data.project, owner: user._id });
   const codeToId = new Map();
@@ -47,7 +51,7 @@ export async function seed({ reset = false } = {}) {
     { testCaseSeq: data.testCases.length, bugSeq: data.bugs.length },
   );
   console.log(`Seeded ${data.testCases.length} test cases and ${data.bugs.length} bugs.`);
-  console.log(`Sign in with ${DEMO_USER.email} / ${DEMO_USER.password}`);
+  console.log(`Sign in with ${DEMO_USER.email} and the password configured in DEMO_USER_PASSWORD.`);
   return user;
 }
 

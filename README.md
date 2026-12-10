@@ -111,10 +111,12 @@ npm run install:all          # root + server + client dependencies
 cp server/.env.example server/.env   # then set JWT_SECRET (and MONGO_URI if not local)
 ```
 
+Set `DEMO_USER_PASSWORD` in `server/.env` to a unique password before using either seeded-data option below. The password is intentionally not included in the repository.
+
 ### Run
 
 ```sh
-# Option A — zero setup (in-memory DB, demo data loaded automatically)
+# Option A — in-memory DB, demo data loaded automatically
 npm run dev:memory
 
 # Option B — real MongoDB
@@ -123,7 +125,7 @@ npm run seed                 # optional: load the demo project
 npm run dev
 ```
 
-Open **http://localhost:5173** and sign in with the demo account **`demo@testdeck.dev` / `Password123!`**, or register a new one. The API listens on **http://localhost:5001**.
+Open **http://localhost:5173** and sign in with the demo account **`demo@testdeck.dev`** using the password you set in `server/.env`, or register a new one. The API listens on **http://localhost:5001**.
 
 ### Environment variables (`server/.env`)
 
@@ -133,6 +135,7 @@ Open **http://localhost:5173** and sign in with the demo account **`demo@testdec
 | `MONGO_URI` | `mongodb://127.0.0.1:27017/testdeck` | |
 | `JWT_SECRET` | dev-only fallback | **Required** when `NODE_ENV=production` (startup fails without it) |
 | `JWT_EXPIRES_IN` | `7d` | |
+| `DEMO_USER_PASSWORD` | *(unset)* | Required by `npm run seed` and `npm run dev:memory` |
 | `CLIENT_ORIGIN` | `http://localhost:5173` | CORS allow-list (comma-separated) |
 
 ### Scripts (root)
