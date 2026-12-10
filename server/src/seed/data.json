@@ -158,7 +158,7 @@
       "preconditions": "TC-05 completed.",
       "steps": "1. Query http_calls (outbound calls).\n2. Classify each entry against the source.",
       "expectedResult": "http_calls holds only outbound requests (e.g. PayPal API calls in backend/utils/paypal.js, RTK Query endpoints).",
-      "actualResult": "101 'http calls' include Express route registrations (router.route('/mine'), '/:id/pay' …), the 4 app.use mount points in server.js, React Router client paths from frontend/src/index.js (/cart, /product/:id …) and the multer destination folder 'uploads/'. Real outbound PayPal calls are mixed in with these.",
+      "actualResult": "101 'http calls' include Express route registrations (router.route('/mine'), '/:id/pay' …), the 4 app.use mount points in server.js, React Router client paths from frontend/src/index.js (/cart, /product/:id …) and the multer destination folder 'uploads/'. Real outbound PayPal calls are mixed in with these. Missed/truncated in the other direction: the RTK Query createOrder call (url: ORDERS_URL, ordersApiSlice.js:8) is not recorded; `${ORDERS_URL}/${orderId}/pay` is stored as '/pay'.",
       "status": "Fail",
       "evidence": "evidence/indexer-suite-output.log (IDX-02)"
     },
@@ -497,6 +497,18 @@
       "actualResult": "",
       "status": "Not Run",
       "evidence": "Manual"
+    },
+    {
+      "ref": "TC-42",
+      "title": "Regression cross-check on a second codebase (TestDeck)",
+      "area": "Dependency & Relationship Investigation",
+      "priority": "High",
+      "preconditions": "TestDeck repository committed; Code0 v2.3.0 indexer.",
+      "steps": "1. Index the TestDeck repo with the harness.\n2. Compare routes with the 21 router.METHOD() registrations + /api/health.\n3. Compare symbols with function declarations and arrow-function definitions in server/src.",
+      "expectedResult": "All 22 routes with full mount paths (including nested router.use('/:projectId') mounts), all 4 models and all functions indexed.",
+      "actualResult": "22/22 routes with correct full paths (e.g. POST /api/projects/:projectId/test-cases/:id/runs), 4/4 models, 25/25 controller function declarations indexed. All 8 arrow-function helpers missing (validate middleware, requiredText, escapeRegex, …). This confirms BUG-001 on a third codebase and narrows BUG-003 to chained router.route() syntax only.",
+      "status": "Pass",
+      "evidence": "evidence/IDX-06-testdeck-crosscheck.log"
     }
   ],
   "bugs": [
@@ -512,12 +524,13 @@
       "expectedResult": "Every named function is indexed at its definition line regardless of declaration style, e.g. getProducts → backend/controllers/productController.js:7, protect → backend/middleware/authMiddleware.js:6, Header → frontend/src/components/Header.jsx.",
       "actualResult": "symbolCount = 17 for the whole repository. None of the 31 arrow/asyncHandler functions in backend/ are present. Fixture: arrowFn, wrappedArrow, exportedArrow, fnExpression, arrowProp, arrowInObj, tsArrow and Widget missing, while declaredFn, Service, methodOne, DeclaredWidget, tsDeclared are present.",
       "evidence": "evidence/indexer-suite-output.log (IDX-02, IDX-03)",
-      "retestNotes": "Re-ran the full suite twice on the same build (v2.3.0), and on a second fixture to rule out repo-specific causes. Reproduces 100%. Retest on the next Code0 release by re-running tools/run-indexer-suite.sh and checking IDX-03.",
+      "retestNotes": "Reproduced on 3 codebases: proshop-v2 (0/22 controllers), the symbol-shapes fixture (8 forms missing) and TestDeck (8/8 arrow helpers missing, while all 25 function-declaration controllers were indexed — TC-42). Re-ran the full suite twice on v2.3.0; reproduces 100%. Retest on the next release by re-running tools/run-indexer-suite.sh (IDX-03).",
       "linkedTestCases": [
         "TC-06",
         "TC-07",
         "TC-08",
-        "TC-09"
+        "TC-09",
+        "TC-42"
       ]
     },
     {
@@ -549,22 +562,23 @@
       "expectedResult": "24 API routes, e.g. POST /api/orders (orderRoutes.js:13), GET /api/orders/mine (:14), PUT /api/orders/:id/pay (:16), GET|PUT|DELETE /api/products/:id (productRoutes.js:18–22).",
       "actualResult": "routes table: GET /api/config/paypal, GET *, GET /, GET /api/products/top, POST /api/upload, POST /api/users/auth, POST /api/users/logout. Fixture: /chained and /multiline/:id missing from routes.",
       "evidence": "evidence/indexer-suite-output.log (IDX-02 '-- routes', IDX-03)",
-      "retestNotes": "Reproduces 100%.",
+      "retestNotes": "Regression check on TestDeck (TC-42): 22/22 routes registered with router.METHOD() were detected with correct nested mount paths, so the defect is specific to router.route() chains. Reproduces 100% on proshop-v2 and the fixture.",
       "linkedTestCases": [
-        "TC-12"
+        "TC-12",
+        "TC-42"
       ]
     },
     {
-      "title": "[Indexer] Route registrations, client-side routes and file paths are classified as outbound HTTP calls",
+      "title": "[Indexer] Outbound HTTP-call extraction is unreliable: routes, client paths and folders are misclassified, and real API calls are missed or truncated",
       "type": "Defect",
-      "severity": "Medium",
+      "severity": "High",
       "priority": "P2",
       "status": "Open",
-      "description": "The http_calls table (outbound API calls, used to connect services) is filled with things that aren't HTTP calls: the chained Express route paths missed by BUG-003, app.use() mount prefixes, React Router <Route path> values from frontend/src/index.js and multer's destination folder 'uploads/'. This inflates the count to 101 and would create fake cross-service links in the graph.",
+      "description": "The http_calls table (outbound API calls, used to link a frontend to the endpoints it calls) is wrong in both directions. False positives: chained Express route paths missed by BUG-003, app.use() mount prefixes, React Router <Route path> values, <Link to> targets and multer's destination folder 'uploads/'. False negatives/truncation: the RTK Query mutation createOrder (url: ORDERS_URL, ordersApiSlice.js:8) is not recorded at all, and interpolated URLs lose their structure: `${ORDERS_URL}/${orderId}/pay` is stored as path '/pay' with base 'orderId', and `${ORDERS_URL}/${id}` as '/'. Client→server tracing ('which screen calls PUT /api/orders/:id/pay?') can't be done from this data.",
       "environment": "macOS 27.0.1 (26A434), Apple Silicon arm64 · VS Code 1.147.0 (8a14f0c) · Code0 / CodeZero AI IDE v2.3.0 (frigga.code0) · Node v26.13.0 · git 2.50.1 · Target: bradtraversy/proshop-v2 @ e23e3a8",
-      "stepsToReproduce": "1. Index proshop-v2.\n2. sqlite3 <db> \"select path,file,line from http_calls\"",
-      "expectedResult": "Only real outbound calls, e.g. PayPal /v1/oauth2/token and /v2/checkout/orders/ (backend/utils/paypal.js) and RTK Query endpoints in frontend/src/slices.",
-      "actualResult": "Includes /mine, /:id, /:id/pay, /:id/deliver (orderRoutes.js), /profile (userRoutes.js), /api/products … (server.js mounts), /cart, /product/:id, /search/:keyword (frontend/src/index.js), uploads/ (uploadRoutes.js:9).",
+      "stepsToReproduce": "1. Index proshop-v2.\n2. sqlite3 <db> \"select path,file,line,base from http_calls\"\n3. Compare with frontend/src/slices/ordersApiSlice.js lines 8, 15, 21 and backend/routes/*.js.",
+      "expectedResult": "Real outbound calls only, with full paths: POST /api/orders (ordersApiSlice.js:8), GET /api/orders/:id (:15), PUT /api/orders/:id/pay (:21), plus the PayPal calls in backend/utils/paypal.js.",
+      "actualResult": "101 entries. Includes /mine, /:id/pay (orderRoutes.js), /cart, /product/:id (frontend/src/index.js), /placeorder (CheckoutSteps.jsx:40), uploads/ (uploadRoutes.js:9). The createOrder call at ordersApiSlice.js:8 is absent; line 21 is stored as '/pay' (base orderId) and line 15 as '/' (base ORDERS_URL).",
       "evidence": "evidence/indexer-suite-output.log (IDX-02 '-- http_calls that are really Express route registrations')",
       "retestNotes": "Reproduces 100%.",
       "linkedTestCases": [
