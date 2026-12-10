@@ -136,22 +136,22 @@ test('seeded demo project: filters, search and coverage matrix', async ({ page }
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.getByRole('link', { name: /Code0 QA Assessment/ }).click();
 
-  await expect(page.locator('.stat').filter({ hasText: 'Test cases' }).locator('.stat-value')).toHaveText('42');
+  await expect(page.locator('.stat').filter({ hasText: 'Test cases' }).locator('.stat-value')).toHaveText('47');
   await expect(page.getByRole('row', { name: /Error Handling/ })).toBeVisible();
 
   await tab(page, 'Test cases').click();
   await page.getByLabel('Filter by status').selectOption('Fail');
-  await expect(page.getByText('10 test cases')).toBeVisible();
+  await expect(page.getByText('12 test cases')).toBeVisible();
   await page.getByLabel('Search test cases').fill('Express');
   await expect(page.getByText('1 test case', { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/status=Fail.*q=Express|q=Express.*status=Fail/);
   await page.getByRole('button', { name: 'Clear' }).click();
-  await expect(page.getByText('42 test cases')).toBeVisible();
+  await expect(page.getByText('47 test cases')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();
 
   await tab(page, 'Bugs').click();
   await page.getByLabel('Filter by type').selectOption('Defect');
-  await expect(page.getByText('6 items')).toBeVisible();
+  await expect(page.getByText('7 items')).toBeVisible();
   await page.getByLabel('Filter by severity').selectOption('Critical');
   await expect(page.getByRole('link', { name: /Functions assigned to variables/ })).toBeVisible();
 });

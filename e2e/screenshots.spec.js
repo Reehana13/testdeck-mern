@@ -28,7 +28,7 @@ test('capture screenshots', async ({ page, browser }) => {
   const tab = (name) => page.getByRole('navigation', { name: 'Project sections' }).getByRole('link', { name });
   await tab('Test cases').click();
   await page.getByLabel('Filter by status').selectOption('Fail');
-  await expect(page.getByText('10 test cases')).toBeVisible();
+  await expect(page.getByText('12 test cases')).toBeVisible();
   await page.screenshot({ path: out('04-test-cases-filtered') });
 
   await page.getByRole('link', { name: /Backend controller functions/ }).click();
@@ -37,7 +37,7 @@ test('capture screenshots', async ({ page, browser }) => {
   await page.screenshot({ path: out('05-test-case-detail'), fullPage: true });
 
   await tab('Bugs').click();
-  await expect(page.getByText('10 items')).toBeVisible();
+  await expect(page.getByText('14 items')).toBeVisible();
   await page.screenshot({ path: out('06-bugs') });
 
   await page.getByRole('link', { name: /Functions assigned to variables/ }).click();

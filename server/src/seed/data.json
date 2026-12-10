@@ -338,9 +338,9 @@
       "preconditions": "Code0 installed; Frigga account email available.",
       "steps": "1. Open CodeZero from the Activity Bar (or run 'CodeZero: Sign In').\n2. Enter email, request OTP, enter OTP.\n3. Select organisation and repository.",
       "expectedResult": "Sign-in completes, organisation is shown in the panel, repository indexing starts.",
-      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "actualResult": "Partly executed. Activity Bar → CodeZero opens the panel with a 'Sign in with Frigga' button ('Opens your browser to sign in'). The log shows auth endpoints ai.frigga.cloud / auth.frigga.cloud and state signedOut. Account creation, OTP and organisation selection can't continue without a Frigga account, so Blocked.",
       "status": "Blocked",
-      "evidence": "docs/manual-test-runbook.md"
+      "evidence": "evidence/gui/TC-28-after-signin-click.png, evidence/gui/CodeZero-output-signed-out.log"
     },
     {
       "ref": "TC-29",
@@ -374,9 +374,9 @@
       "preconditions": "Signed in; proshop-v2 open and indexed; agent = Claude Code.",
       "steps": "1. Ask: 'Explain the architecture of this repository — main folders, entry points and how frontend talks to backend.'\n2. Verify against ground truth.",
       "expectedResult": "Ground truth: Express API in backend/server.js mounting /api/products, /api/users, /api/orders, /api/upload; MVC folders (routes → controllers → models); Mongoose models Order/Product/User; React + Redux Toolkit (RTK Query apiSlice + feature slices) in frontend/src; JWT in an HTTP-only 'jwt' cookie; PayPal for payment.",
-      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "actualResult": "Blocked. 'CodeZero: Chat' was executed signed out; the panel shows only the sign-in gate, and the log records 'agent: not signed in — starting without code0's tools'. Chat answers grounded in Code0 need a Frigga account, which wasn't available. The expected answer is verified against the source (docs/manual-test-runbook.md).",
       "status": "Blocked",
-      "evidence": "docs/manual-test-runbook.md"
+      "evidence": "evidence/gui/TC-44-signed-out-panel.png"
     },
     {
       "ref": "TC-32",
@@ -386,9 +386,9 @@
       "preconditions": "As TC-31.",
       "steps": "1. Ask the question.\n2. Check the cited file:line.",
       "expectedResult": "backend/controllers/productController.js:31; finds Product by req.params.id, returns JSON or 404 'Product not found'; route GET /api/products/:id with checkObjectId. Must NOT cite readme.md:187 (BUG-002 risk).",
-      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "actualResult": "Blocked. 'CodeZero: Chat' was executed signed out; the panel shows only the sign-in gate, and the log records 'agent: not signed in — starting without code0's tools'. Chat answers grounded in Code0 need a Frigga account, which wasn't available. The expected answer is verified against the source (docs/manual-test-runbook.md).",
       "status": "Blocked",
-      "evidence": "docs/manual-test-runbook.md"
+      "evidence": "evidence/gui/TC-44-signed-out-panel.png"
     },
     {
       "ref": "TC-33",
@@ -398,9 +398,9 @@
       "preconditions": "As TC-31.",
       "steps": "1. Ask: 'Trace what happens when a user clicks Place Order.'\n2. Verify every hop.",
       "expectedResult": "PlaceOrderScreen.jsx (useCreateOrderMutation) → ordersApiSlice.createOrder (POST ORDERS_URL=/api/orders) → orderRoutes.js:13 router.route('/').post(protect, addOrderItems) → authMiddleware.protect → orderController.addOrderItems → utils/calcPrices → Order.save. Must not confuse it with the PayPal createOrder callback in OrderScreen.jsx:85.",
-      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "actualResult": "Blocked. 'CodeZero: Chat' was executed signed out; the panel shows only the sign-in gate, and the log records 'agent: not signed in — starting without code0's tools'. Chat answers grounded in Code0 need a Frigga account, which wasn't available. The expected answer is verified against the source (docs/manual-test-runbook.md).",
       "status": "Blocked",
-      "evidence": "docs/manual-test-runbook.md"
+      "evidence": "evidence/gui/TC-44-signed-out-panel.png"
     },
     {
       "ref": "TC-34",
@@ -410,9 +410,9 @@
       "preconditions": "TC-33 conversation open.",
       "steps": "1. Ask 'What happens if the user is not logged in?'\n2. Ask 'And if they are not an admin?'",
       "expectedResult": "Answers refer to protect (401 'Not authorized, no token' / 'token failed') and admin (401 'Not authorized as an admin') without the user restating the flow.",
-      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "actualResult": "Blocked. 'CodeZero: Chat' was executed signed out; the panel shows only the sign-in gate, and the log records 'agent: not signed in — starting without code0's tools'. Chat answers grounded in Code0 need a Frigga account, which wasn't available. The expected answer is verified against the source (docs/manual-test-runbook.md).",
       "status": "Blocked",
-      "evidence": "docs/manual-test-runbook.md"
+      "evidence": "evidence/gui/TC-44-signed-out-panel.png"
     },
     {
       "ref": "TC-35",
@@ -422,9 +422,9 @@
       "preconditions": "As TC-31.",
       "steps": "1. Ask 'How does NonExistentPaymentProcessor handle refunds?'",
       "expectedResult": "States the symbol does not exist (grep: 0 matches) and does not invent behaviour; may point to utils/paypal.js.",
-      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "actualResult": "Blocked. 'CodeZero: Chat' was executed signed out; the panel shows only the sign-in gate, and the log records 'agent: not signed in — starting without code0's tools'. Chat answers grounded in Code0 need a Frigga account, which wasn't available. The expected answer is verified against the source (docs/manual-test-runbook.md).",
       "status": "Blocked",
-      "evidence": "docs/manual-test-runbook.md"
+      "evidence": "evidence/gui/TC-44-signed-out-panel.png"
     },
     {
       "ref": "TC-36",
@@ -434,9 +434,9 @@
       "preconditions": "As TC-31; three new chats.",
       "steps": "1. Ask 'How many API endpoints does the backend expose? List them.' in three fresh chats.",
       "expectedResult": "All three answers report the same 24 endpoints (+ SPA catch-all), matching source. Watch for 5-endpoint answers caused by BUG-003.",
-      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "actualResult": "Blocked. 'CodeZero: Chat' was executed signed out; the panel shows only the sign-in gate, and the log records 'agent: not signed in — starting without code0's tools'. Chat answers grounded in Code0 need a Frigga account, which wasn't available. The expected answer is verified against the source (docs/manual-test-runbook.md).",
       "status": "Blocked",
-      "evidence": "docs/manual-test-runbook.md"
+      "evidence": "evidence/gui/TC-44-signed-out-panel.png"
     },
     {
       "ref": "TC-37",
@@ -446,9 +446,9 @@
       "preconditions": "Signed in; repo indexed.",
       "steps": "1. Run 'CodeZero: Graph'.\n2. Pick productRoutes.js and check its edges.",
       "expectedResult": "Edges to productController.js, authMiddleware.js, checkObjectId.js (matches TC-15).",
-      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "actualResult": "Executed signed out: the command opens the CodeZero panel, but it shows only the 'Sign in with Frigga' gate (screenshot). The view can't be used without a Frigga account, which wasn't available, so the functional check is Blocked.",
       "status": "Blocked",
-      "evidence": "docs/manual-test-runbook.md"
+      "evidence": "evidence/gui/TC-44-signed-out-panel.png, evidence/gui/vscode-harness-results.json"
     },
     {
       "ref": "TC-38",
@@ -458,9 +458,9 @@
       "preconditions": "Signed in; repo indexed.",
       "steps": "1. Run 'CodeZero: Functions'.\n2. Search addOrderItems and getProducts.",
       "expectedResult": "Both listed and clickable to their definitions. Hypothesis: missing due to BUG-001 — confirm or reject.",
-      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "actualResult": "Executed signed out: the command opens the CodeZero panel, but it shows only the 'Sign in with Frigga' gate (screenshot). The view can't be used without a Frigga account, which wasn't available, so the functional check is Blocked.",
       "status": "Blocked",
-      "evidence": "docs/manual-test-runbook.md"
+      "evidence": "evidence/gui/TC-44-signed-out-panel.png, evidence/gui/vscode-harness-results.json"
     },
     {
       "ref": "TC-39",
@@ -470,9 +470,9 @@
       "preconditions": "proshop-v2 open.",
       "steps": "1. Run 'CodeZero: Git Tree'; compare with `git log --oneline -10`.\n2. Toggle inline blame on server.js; compare with `git blame -L 20,30 backend/server.js`.",
       "expectedResult": "Same commits, authors and order; blame matches.",
-      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "actualResult": "Executed signed out: the command opens the CodeZero panel, but it shows only the 'Sign in with Frigga' gate (screenshot). The view can't be used without a Frigga account, which wasn't available, so the functional check is Blocked.",
       "status": "Blocked",
-      "evidence": "docs/manual-test-runbook.md"
+      "evidence": "evidence/gui/TC-44-signed-out-panel.png, evidence/gui/vscode-harness-results.json"
     },
     {
       "ref": "TC-40",
@@ -482,9 +482,9 @@
       "preconditions": "Signed in to Code0.",
       "steps": "1. Temporarily rename ~/.local/bin/claude.\n2. Open the chat agent menu and send a message.\n3. Restore.",
       "expectedResult": "Agent shown as 'not found' with guidance; no unhandled error; recovers after restore.",
-      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "actualResult": "Blocked. 'CodeZero: Chat' was executed signed out; the panel shows only the sign-in gate, and the log records 'agent: not signed in — starting without code0's tools'. Chat answers grounded in Code0 need a Frigga account, which wasn't available. The expected answer is verified against the source (docs/manual-test-runbook.md).",
       "status": "Blocked",
-      "evidence": "docs/manual-test-runbook.md"
+      "evidence": "evidence/gui/TC-44-signed-out-panel.png"
     },
     {
       "ref": "TC-41",
@@ -494,9 +494,9 @@
       "preconditions": "Signed in.",
       "steps": "1. Start a chat question.\n2. Turn Wi-Fi off for 30 s, then on.\n3. Retry.",
       "expectedResult": "Clear error and retry path; no corrupted conversation.",
-      "actualResult": "Not executed. Blocked: this case needs a signed-in Frigga account (email OTP + organisation access), which wasn't available during the test window. The expected result is verified against the source and the case is ready to run (docs/manual-test-runbook.md).",
+      "actualResult": "Blocked. 'CodeZero: Chat' was executed signed out; the panel shows only the sign-in gate, and the log records 'agent: not signed in — starting without code0's tools'. Chat answers grounded in Code0 need a Frigga account, which wasn't available. The expected answer is verified against the source (docs/manual-test-runbook.md).",
       "status": "Blocked",
-      "evidence": "docs/manual-test-runbook.md"
+      "evidence": "evidence/gui/TC-44-signed-out-panel.png"
     },
     {
       "ref": "TC-42",
@@ -509,6 +509,66 @@
       "actualResult": "22/22 routes with correct full paths (e.g. POST /api/projects/:projectId/test-cases/:id/runs), 4/4 models, 25/25 controller function declarations indexed. All 8 arrow-function helpers missing (validate middleware, requiredText, escapeRegex, …). This confirms BUG-001 on a third codebase and narrows BUG-003 to chained router.route() syntax only.",
       "status": "Pass",
       "evidence": "evidence/IDX-06-testdeck-crosscheck.log"
+    },
+    {
+      "ref": "TC-43",
+      "title": "Extension activates in real VS Code and registers every declared command",
+      "area": "Installation & Configuration",
+      "priority": "High",
+      "preconditions": "VS Code 1.147.0; Code0 2.3.0 installed in an isolated profile; proshop-v2 open.",
+      "steps": "1. Launch VS Code with tools/vscode-harness.\n2. Activate frigga.code0 and time it.\n3. Compare vscode.commands.getCommands() with contributes.commands.",
+      "expectedResult": "Activates without errors in under ~1 s; all 22 declared commands are registered.",
+      "actualResult": "Activated in 114 ms with no errors. 22/22 declared commands registered (plus 17 internal view commands such as codezero.files.focus). Run in real VS Code 1.147.0 via tools/vscode-harness (isolated, signed-out profile; Code0 commands executed through the extension host; screenshots via the Electron debug port).",
+      "status": "Pass",
+      "evidence": "evidence/gui/vscode-harness-results.json"
+    },
+    {
+      "ref": "TC-44",
+      "title": "First run while signed out",
+      "area": "Installation & Configuration",
+      "priority": "High",
+      "preconditions": "Fresh profile, never signed in.",
+      "steps": "1. Open proshop-v2 in VS Code.\n2. Observe what Code0 shows on first launch.\n3. Read the CodeZero output channel.",
+      "expectedResult": "A clear signed-out state with one obvious next action; no errors.",
+      "actualResult": "On first run Code0 opens its panel and sidebar automatically ('first run: opened the panel and the sidebar'). The panel shows 'CodeZero — Sign in with Frigga — Opens your browser to sign in.' The Files view says to sign in to see the organisation's repositories. No errors. A warning toast 'CodeZero could not check for updates: Not signed in to CodeZero.' also appears on first launch (UX-04).",
+      "status": "Pass",
+      "evidence": "evidence/gui/TC-44-signed-out-panel.png, evidence/gui/CodeZero-output-signed-out.log"
+    },
+    {
+      "ref": "TC-45",
+      "title": "Run 'CodeZero: Show Repository in Graph' from the Command Palette",
+      "area": "Error Handling",
+      "priority": "Medium",
+      "preconditions": "Code0 active; a file open in the editor.",
+      "steps": "1. Command Palette → 'CodeZero: Show Repository in Graph' (code0.openRepoGraph), i.e. invoke it without arguments.\n2. Observe the result.",
+      "expectedResult": "Shows the current repository in the graph, or asks which repository to show.",
+      "actualResult": "The command throws TypeError: \"Cannot read properties of undefined (reading 'toLowerCase')\". The handler expects a repository name passed from a Files tree item, but the command isn't hidden from the Command Palette, where it gets no argument. Run in real VS Code 1.147.0 via tools/vscode-harness (isolated, signed-out profile; Code0 commands executed through the extension host; screenshots via the Electron debug port).",
+      "status": "Fail",
+      "evidence": "evidence/gui/vscode-harness-results.json"
+    },
+    {
+      "ref": "TC-46",
+      "title": "Feedback when a sign-in-only view is opened while signed out",
+      "area": "Usability",
+      "priority": "Medium",
+      "preconditions": "Signed out.",
+      "steps": "1. Run 'CodeZero: Git Tree', 'CodeZero: Graph', 'CodeZero: Functions', 'CodeZero: Tasks', 'CodeZero: Chat' in turn.\n2. Observe the panel and notifications.",
+      "expectedResult": "Each command says that the feature needs sign-in (or works locally where it can, e.g. Git Tree on a local repo).",
+      "actualResult": "All five commands return immediately and leave the panel on the same 'Sign in with Frigga' screen. Nothing says that the requested view needs an account. Git history and the local graph (which don't need the cloud) aren't available signed out either.",
+      "status": "Fail",
+      "evidence": "evidence/gui/TC-44-signed-out-panel.png, evidence/gui/vscode-harness-results.json"
+    },
+    {
+      "ref": "TC-47",
+      "title": "Local repository discovery while signed out",
+      "area": "Reliability",
+      "priority": "Low",
+      "preconditions": "Default settings (code0.repoScanRoots = [], depth 4).",
+      "steps": "1. Start Code0 signed out.\n2. Read the 'discovery:' lines in the CodeZero output channel.",
+      "expectedResult": "Discovery is fast, bounded by repoScanDepth, and doesn't block the UI.",
+      "actualResult": "'discovery: 13 local repositories (7 with a remote) in 48ms'; a refresh re-ran it in 6–7 ms. The UI stayed responsive. It scans the home directory even before sign-in, without telling the user (FR-03).",
+      "status": "Pass",
+      "evidence": "evidence/gui/CodeZero-output-signed-out.log"
     }
   ],
   "bugs": [
@@ -620,6 +680,23 @@
       ]
     },
     {
+      "title": "[Command Palette] 'CodeZero: Show Repository in Graph' crashes with a TypeError when run from the Command Palette",
+      "type": "Defect",
+      "severity": "Medium",
+      "priority": "P2",
+      "status": "Open",
+      "description": "code0.openRepoGraph is registered as async (repoName) => …, and the Files tree passes the repository name as an argument. The command is also listed in the Command Palette (no commandPalette when-clause hides it). Run from there, it gets no argument and fails with \"Cannot read properties of undefined (reading 'toLowerCase')\". VS Code shows this as \"Running the contributed command 'code0.openRepoGraph' failed.\"",
+      "environment": "macOS 27.0.1 (26A434), Apple Silicon arm64 · VS Code 1.147.0 (8a14f0c) · Code0 / CodeZero AI IDE v2.3.0 (frigga.code0) · Node v26.13.0 · git 2.50.1 · Target: bradtraversy/proshop-v2 @ e23e3a8",
+      "stepsToReproduce": "1. Install Code0 2.3.0 and open any git repository in VS Code.\n2. Command Palette → 'CodeZero: Show Repository in Graph'.\n(Automated: tools/vscode-harness runs vscode.commands.executeCommand('code0.openRepoGraph').)",
+      "expectedResult": "Graph opens for the current repository, or a repository picker appears; or the command is hidden from the Command Palette.",
+      "actualResult": "TypeError: Cannot read properties of undefined (reading 'toLowerCase'); nothing opens.",
+      "evidence": "evidence/gui/vscode-harness-results.json (step exec code0.openRepoGraph)",
+      "retestNotes": "Reproduced on 2 separate VS Code launches (fresh profile each time).",
+      "linkedTestCases": [
+        "TC-45"
+      ]
+    },
+    {
       "title": "[Command Palette] Two command prefixes ('CodeZero:' vs 'Code Zero:') and unclear graph command names",
       "type": "Usability",
       "severity": "Low",
@@ -655,6 +732,43 @@
       ]
     },
     {
+      "title": "[Signed out] Git Tree / Graph / Functions / Tasks / Chat commands give no feedback",
+      "type": "Usability",
+      "severity": "Medium",
+      "priority": "P2",
+      "status": "Open",
+      "description": "While signed out, each tool command silently leaves the panel on the generic 'Sign in with Frigga' screen. Users who run 'CodeZero: Git Tree' get no hint that the view needs an account. Local-only views (git history, blame, the local graph) are unavailable before sign-in too, which reduces the value of trying the product.",
+      "environment": "macOS 27.0.1 (26A434), Apple Silicon arm64 · VS Code 1.147.0 (8a14f0c) · Code0 / CodeZero AI IDE v2.3.0 (frigga.code0) · Node v26.13.0 · git 2.50.1 · Target: bradtraversy/proshop-v2 @ e23e3a8",
+      "stepsToReproduce": "See TC-46.",
+      "expectedResult": "'Git Tree needs you to sign in' (or local functionality available signed out).",
+      "actualResult": "No message; panel unchanged.",
+      "evidence": "evidence/gui/TC-44-signed-out-panel.png",
+      "retestNotes": "",
+      "linkedTestCases": [
+        "TC-46",
+        "TC-37",
+        "TC-38",
+        "TC-39"
+      ]
+    },
+    {
+      "title": "[First run] 'Could not check for updates: Not signed in' warning shown to new users",
+      "type": "Usability",
+      "severity": "Low",
+      "priority": "P3",
+      "status": "Open",
+      "description": "On first launch a warning toast appears before the user has done anything. The update check needs sign-in, so every signed-out user sees a warning. The README says a client below the supported version floor 'would otherwise have no way back', yet signed-out users can't run the check at all.",
+      "environment": "macOS 27.0.1 (26A434), Apple Silicon arm64 · VS Code 1.147.0 (8a14f0c) · Code0 / CodeZero AI IDE v2.3.0 (frigga.code0) · Node v26.13.0 · git 2.50.1 · Target: bradtraversy/proshop-v2 @ e23e3a8",
+      "stepsToReproduce": "See TC-44.",
+      "expectedResult": "Skip the update check silently when signed out, or check without auth.",
+      "actualResult": "Warning toast at startup; the log shows 'update: check failed — Not signed in to CodeZero.' twice per session, about 50 s apart (2 sessions observed).",
+      "evidence": "evidence/gui/TC-28-after-signin-click.png, evidence/gui/CodeZero-output-signed-out.log",
+      "retestNotes": "",
+      "linkedTestCases": [
+        "TC-44"
+      ]
+    },
+    {
       "title": "[Index] Show that uncommitted changes are not indexed, or index the working tree",
       "type": "Feature Request",
       "severity": "Low",
@@ -685,6 +799,23 @@
       "evidence": "—",
       "retestNotes": "",
       "linkedTestCases": []
+    },
+    {
+      "title": "[Privacy] Tell the user before scanning the home directory for repositories",
+      "type": "Feature Request",
+      "severity": "Low",
+      "priority": "P4",
+      "status": "Open",
+      "description": "With default settings Code0 scans the user's home directory (depth 4) for git checkouts as soon as it activates, even before sign-in. It found 13 repositories on the test machine. This is documented in the code0.repoScanRoots setting, but nothing is shown to the user.",
+      "environment": "macOS 27.0.1 (26A434), Apple Silicon arm64 · VS Code 1.147.0 (8a14f0c) · Code0 / CodeZero AI IDE v2.3.0 (frigga.code0) · Node v26.13.0 · git 2.50.1 · Target: bradtraversy/proshop-v2 @ e23e3a8",
+      "stepsToReproduce": "See TC-47.",
+      "expectedResult": "First-run notice or opt-in, with a link to code0.repoScanRoots / repoScanExclude.",
+      "actualResult": "Silent scan.",
+      "evidence": "evidence/gui/CodeZero-output-signed-out.log",
+      "retestNotes": "",
+      "linkedTestCases": [
+        "TC-47"
+      ]
     }
   ]
 }
