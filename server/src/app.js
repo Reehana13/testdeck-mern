@@ -37,7 +37,7 @@ export function createApp() {
 
   if (fs.existsSync(indexHtmlPath)) {
     app.use(express.static(clientDistPath));
-    app.get('*', (req, res, next) => {
+    app.get('/*splat', (req, res, next) => {
       if (req.path.startsWith('/api')) {
         return next();
       }
