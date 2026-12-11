@@ -78,6 +78,11 @@ export default function AuthPage({ mode }) {
             {isRegister ? 'Already have an account? ' : 'New to TestDeck? '}
             <Link to={isRegister ? '/login' : '/register'}>{isRegister ? 'Sign in' : 'Create an account'}</Link>
           </p>
+          {!isRegister && (
+            <p className="muted center">
+              Demo: <code>demo@testdeck.dev</code> / <code>Password123!</code>
+            </p>
+          )}
         </form>
       </div>
     </div>
