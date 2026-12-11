@@ -1,12 +1,18 @@
 import cors from 'cors';
 import express from 'express';
+import fs from 'fs';
 import helmet from 'helmet';
-import morgan from 'morgan';
 import mongoose from 'mongoose';
+import morgan from 'morgan';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { env } from './config/env.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 import authRoutes from './routes/authRoutes.js';
 import projectRoutes from './routes/projectRoutes.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 export function createApp() {
   const app = express();
@@ -24,6 +30,20 @@ export function createApp() {
 
   app.use('/api/auth', authRoutes);
   app.use('/api/projects', projectRoutes);
+
+  const clientDistPath =
+    process.env.CLIENT_DIST || path.resolve(__dirname, '../../client/dist');
+  const indexHtmlPath = path.join(clientDistPath, 'index.html');
+
+  if (fs.existsSync(indexHtmlPath)) {
+    app.use(express.static(clientDistPath));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api')) {
+        return next();
+      }
+      return res.sendFile(indexHtmlPath);
+    });
+  }
 
   app.use(notFound);
   app.use(errorHandler);
